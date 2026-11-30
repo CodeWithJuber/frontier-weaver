@@ -22,6 +22,7 @@ MANIFEST_NAME = "build-manifest.json"
 ARCHIVE_NAME = "universal-frontier-research-dist.zip"
 RESEARCH_REFERENCES = (
     "question-discovery",
+    "critical-inquiry",
     "cross-domain",
     "ml-ai",
     "mathematics",

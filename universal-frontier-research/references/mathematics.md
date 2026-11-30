@@ -29,6 +29,12 @@ Specify the input domain, correct output and termination requirement. For a simp
 
 For a machine-checked claim, name the exact theorem and trusted input mapping. Where practical, change one premise, transition or output that should falsify it and confirm the checker rejects it. Report separately the written argument, the proof actually checked and the finite cases tested.
 
+## Learning a rule from observations
+
+Write down exactly what one observation contains and what the learner may choose or reset. For a claimed minimum, construct a successful protocol and an indistinguishable rival for every cheaper protocol. State whether the cost counts full outcomes, binary questions, or complete trajectories.
+
+If replacing labels or adding bystanders should preserve an answer, express the allowed changes as maps on inputs and outputs. Test repeated labels, fresh labels, and a larger population. A result for distinct labels can miss an entire case. When two records with identical visible inputs require different outputs, identify the extra observation that could separate them. Several features may agree on all recorded cases. Use a case where they vary independently to test which generalises.
+
 ## Compare explicit finite-state workflows
 
 When both complete deterministic transition tables are available, run `python3 scripts/compare_workflows.py reference.json candidate.json` from the skill root. Use the same event and output meanings on both sides. Each input uses this JSON shape:
