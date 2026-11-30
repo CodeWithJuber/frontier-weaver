@@ -22,6 +22,7 @@ Version **2.0.0** · License **MIT** · Python **3.10+ standard library only**
 - **24 editable research scenario templates**
 - Six domain playbooks: ML/AI, mathematics, biology/medicine, physics, systems engineering, and Quranic studies/Classical Arabic exegesis
 - A focused route for one proof or counterexample, with a finite-state [workflow comparison tool](universal-frontier-research/scripts/compare_workflows.py)
+- A [scientific research prompt guide](universal-frontier-research/references/scientific-research-agent-prompts.md) with an eight-stage master prompt, six [specialist roles](universal-frontier-research/references/scientific-research-agent-prompts.md#specialist-prompts-for-a-research-team), a [task starter](universal-frontier-research/references/scientific-research-agent-prompts.md#starter-message-for-a-research-task), a worked language example and historical sources
 - A non-destructive persistent-workspace initializer
 - A deterministic builder with source checks, target selection, byte verification, SHA-256 manifests, and reproducible ZIP output
 - Standard-library integration tests, release packaging, CI, and a cited compatibility report

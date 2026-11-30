@@ -35,6 +35,15 @@ For a focused check, report the claim, decisive evidence and remaining boundary 
 
 When the user asks to start from first principles, challenge established work, revive a stalled approach, or reconsider a result from many perspectives, use [Critical inquiry](references/critical-inquiry.md). Freeze the smallest faithful problem, a candidate, a rival and their differing predictions before consulting competing solutions. Then check the strongest prior result, its valid regime and the reason the approach stalled. Use the same evidence threshold for both candidates. Attribute overlaps and keep priority open when the search is incomplete.
 
+## Run a scientific investigation with one agent or a team
+
+For a new investigation or a retry of a failed study, use the [Scientific Research Agent System Prompts](references/scientific-research-agent-prompts.md). Its **Master system prompt** has eight stages. Reduce the question to a pair of cases, draft an independent idea, test the established account fairly, locate the last verified step of stalled work, choose a historical case that changes the next test, seek relevant verified Qur’anic guidance when stuck, run a distinguishing test, and report what would change the verdict. Save the first draft before the prior-work search. Match the test to the type of claim and report a loss or tie against the strongest rival.
+
+- **Start a task.** Use the **Starter message for a research task**. The worked example on who helped whom shows how to build two inputs that a proposed representation cannot distinguish.
+- **Delegate.** Give the independent inventor neutral observations and constraints. After the inventor saves the draft, share it with the prior-work researcher, advocate for the established method and counterexample researcher as needed. Give the experiment or proof verifier the frozen decision rule. Ask the historical and Qur’anic sources researcher for a source-backed transfer and its limits. Count reused evidence once. Label sequential passes by one agent as such.
+- **Change perspective.** Section 6 offers a six-by-six grid of targets and operations for generating a new test. The numbered angle prompts in **Critical inquiry** retain their existing meanings. Record duplicate tests when using both approaches.
+- **Check a source.** The guide groups references under research methods, historical records, and Qur’an and tafsir. Consult the cited record when relying on a case or a passage; distinguish your application from the source's claim.
+
 ## Load only relevant domain playbooks
 
 | Active domain | Required reference |

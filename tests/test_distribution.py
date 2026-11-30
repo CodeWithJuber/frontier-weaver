@@ -117,6 +117,19 @@ class ReadOnlyBuildTests(unittest.TestCase):
             self.assertIn("what transfers back", (workspace / "01_boundary_map.md").read_text())
             self.assertIn("negative control", (workspace / "04_verification_log.md").read_text())
 
+    def test_scientific_prompts_reach_research_entry_points(self) -> None:
+        relative = Path("references/scientific-research-agent-prompts.md")
+        guide = (SOURCE / relative).read_bytes()
+        self.assertIn(f"]({relative.as_posix()})", (SOURCE / "SKILL.md").read_text())
+        copies = list(self.output.rglob(relative.as_posix()))
+        self.assertEqual(len(copies), 15)
+        for path in copies:
+            self.assertEqual(path.read_bytes(), guide, path)
+        for target in ("standalone/SYSTEM_PROMPT.md", "aider/CONVENTIONS.md"):
+            self.assertIn(guide.rstrip(), (self.output / target).read_bytes(), target)
+        recovery = self.output / "scenarios/scenarios/negative-result-recovery.md"
+        self.assertIn(relative.as_posix(), recovery.read_text())
+
     def test_all_scenarios_and_domain_modes(self) -> None:
         items = self.scenarios["scenarios"]
         self.assertEqual(len(items), 24)
@@ -134,7 +147,7 @@ class ReadOnlyBuildTests(unittest.TestCase):
 
     def test_manifest_and_archive(self) -> None:
         manifest = json.loads((self.output / "build-manifest.json").read_text())
-        self.assertEqual(len(manifest["files"]), 310)
+        self.assertEqual(len(manifest["files"]), 325)
         for entry in manifest["files"]:
             payload = (self.output / entry["path"]).read_bytes()
             self.assertEqual(len(payload), entry["bytes"])
@@ -143,7 +156,7 @@ class ReadOnlyBuildTests(unittest.TestCase):
             self.assertIsNone(archive.testzip())
             names = archive.namelist()
             self.assertEqual(names, sorted(names))
-            self.assertEqual(len(names), 311)
+            self.assertEqual(len(names), 326)
             script_dirs = {Path(name).parent for name in names if name.endswith("/init_workspace.py")}
             checker_dirs = {Path(name).parent for name in names if name.endswith("/compare_workflows.py")}
             self.assertEqual(checker_dirs, script_dirs)

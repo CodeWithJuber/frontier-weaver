@@ -23,6 +23,7 @@ ARCHIVE_NAME = "universal-frontier-research-dist.zip"
 RESEARCH_REFERENCES = (
     "question-discovery",
     "critical-inquiry",
+    "scientific-research-agent-prompts",
     "cross-domain",
     "ml-ai",
     "mathematics",
