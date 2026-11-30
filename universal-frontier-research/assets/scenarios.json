@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "placeholders": ["TOPIC", "CONTEXT", "BUDGET"],
+  "scenarios": [
+    {
+      "id": "frontier-portfolio",
+      "title": "Discover and rank a cross-domain frontier portfolio",
+      "mode": "discovery",
+      "domains": [],
+      "playbooks": ["question-discovery"],
+      "task": "Discover researchable open questions around {{TOPIC}}. Separate solved, partially open, contested, blocked, and false-lead topics before ranking a small portfolio.",
+      "checks": ["Verify the open-status claim for every finalist", "Rank by obstruction leverage, tractability, evidence access, and fastest decisive test", "State search coverage and selection bias"],
+      "deliverable": "A ranked question portfolio, one selected next target, and explicit reasons for rejecting or deferring alternatives."
+    },
+    {
+      "id": "contradiction-synthesis",
+      "title": "Turn a credible contradiction into testable mechanisms",
+      "mode": "hypothesis",
+      "domains": [],
+      "playbooks": ["question-discovery", "cross-domain"],
+      "task": "Investigate the strongest credible empirical, formal, engineering, or textual contradiction in {{TOPIC}} without erasing either side.",
+      "checks": ["Verify both sides from primary or authoritative sources", "Test whether definitions, regimes, instruments, or contexts already reconcile the tension", "Generate mechanisms that make different observable or formal predictions"],
+      "deliverable": "A contradiction map, ranked mechanism hypotheses, and a kill test for each finalist."
+    },
+    {
+      "id": "cross-domain-bridge",
+      "title": "Transfer a formalism across domains without analogy laundering",
+      "mode": "hypothesis",
+      "domains": [],
+      "playbooks": ["cross-domain"],
+      "task": "Develop an isomorphic bridge for {{TOPIC}} by specifying the abstract structure, the source and target domains, and exactly what the mapping preserves and loses.",
+      "checks": ["Validate each domain layer by its own evidence standards", "Identify at least one interface where the analogy breaks", "Construct an interface kill test before claiming transfer validity"],
+      "deliverable": "A typed mapping, analogy limits, domain-specific hypotheses, and separate verification plans."
+    },
+    {
+      "id": "adversarial-prior-art",
+      "title": "Adversarially audit a novelty claim",
+      "mode": "audit",
+      "domains": [],
+      "playbooks": ["question-discovery", "cross-domain"],
+      "task": "Try to falsify the claim that the proposed mechanism in {{TOPIC}} is novel. Search synonyms, older terminology, adjacent fields, negative results, and relevant non-English vocabulary where feasible.",
+      "checks": ["Log actual queries, sources, dates, and coverage", "Distinguish identical mechanisms from superficial keyword overlap", "Use ‘no matching prior art found in the stated searches’ rather than claiming proven novelty"],
+      "deliverable": "A prior-art evidence ledger, closest matches, differentiating features, and remaining unchecked search spaces."
+    },
+    {
+      "id": "negative-result-recovery",
+      "title": "Convert a failed experiment or proof attempt into boundary knowledge",
+      "mode": "verification",
+      "domains": [],
+      "playbooks": ["cross-domain"],
+      "task": "Analyze the failed or inconclusive result described in {{TOPIC}} and determine what it actually excludes, which assumptions survived, and whether a narrower result remains defensible.",
+      "checks": ["Reproduce the failure before diagnosing it when tools permit", "Separate implementation error, underpowered tests, false premises, and genuine obstructions", "Record raw negative outcomes without converting them into success claims"],
+      "deliverable": "A negative-result report, revised boundary map, and an explicit PERSIST, PIVOT, NARROW SCOPE, RE-SEARCH, or BLOCKED decision."
+    },
+    {
+      "id": "resume-workspace",
+      "title": "Resume and audit a persistent research workspace",
+      "mode": "resume",
+      "domains": [],
+      "playbooks": ["cross-domain"],
+      "task": "Resume the research cycle for {{TOPIC}} from the state and evidence supplied in {{CONTEXT}}. Reconcile the state file, evidence ledger, ranked hypotheses, and verification log before choosing the next action.",
+      "checks": ["Detect contradictions, stale open-status claims, missing provenance, and tests mislabeled as executed", "Preserve prior negative results and unresolved dependencies", "Run only the next justified check within {{BUDGET}}"],
+      "deliverable": "A state audit, corrected current phase, updated decision, and one exact next query, derivation, test, or textual audit."
+    },
+    {
+      "id": "ml-ai-discovery",
+      "title": "ML/AI — discover mechanism-level open questions",
+      "mode": "discovery",
+      "domains": ["ml-ai"],
+      "playbooks": ["question-discovery", "ml-ai"],
+      "task": "Find under-explored ML/AI questions in {{TOPIC}} where benchmark gains, scaling, or agent demos may conceal unresolved optimization, data, representation, evaluation, or systems mechanisms.",
+      "checks": ["Check for recent solutions, reproductions, contamination, and benchmark saturation", "Separate capability gaps from measurement artifacts and deployment engineering gaps", "Prefer questions with a cheap synthetic or controlled diagnostic"],
+      "deliverable": "A ranked ML/AI question portfolio with obstructions, available evidence, and minimal decisive diagnostics."
+    },
+    {
+      "id": "ml-ai-hypothesis",
+      "title": "ML/AI — generate a falsifiable mechanism hypothesis",
+      "mode": "hypothesis",
+      "domains": ["ml-ai"],
+      "playbooks": ["ml-ai"],
+      "task": "Propose and triage mechanisms for {{TOPIC}} that make distinguishable predictions about optimization, data, representation, scaling, evaluation, or agentic behavior.",
+      "checks": ["Search prior art under alternative terminology", "Specify baselines, ablations, seeds, data controls, and contamination checks", "Predeclare a result pattern that would kill the mechanism"],
+      "deliverable": "At most three ranked hypotheses with predictions, controlled comparisons, failure risks, and fastest kill tests."
+    },
+    {
+      "id": "ml-ai-verification",
+      "title": "ML/AI — execute or design an adversarial ablation",
+      "mode": "verification",
+      "domains": ["ml-ai"],
+      "playbooks": ["ml-ai"],
+      "task": "Adversarially verify the supplied ML/AI hypothesis for {{TOPIC}} using the smallest informative synthetic task or real-data comparison permitted by {{CONTEXT}}.",
+      "checks": ["Record exact code, environment, dataset version, parameters, seeds, and raw metrics when executed", "Distinguish exploratory runs from controlled comparisons", "Do not infer production superiority from a toy benchmark"],
+      "deliverable": "An execution-honest ablation record, negative or inconclusive outcomes, claim bounds, and next decision."
+    },
+    {
+      "id": "mathematics-discovery",
+      "title": "Mathematics — identify a precise open boundary",
+      "mode": "discovery",
+      "domains": ["mathematics"],
+      "playbooks": ["question-discovery", "mathematics"],
+      "task": "Locate a defensible open or partially open mathematical question in {{TOPIC}} and reduce it to exact objects, quantifiers, hypotheses, and regimes.",
+      "checks": ["Check current surveys, errata, recent proofs, and special-case solutions", "Identify known proof barriers and why standard methods stall", "Separate a new conjecture from a known open problem or an ill-posed statement"],
+      "deliverable": "A precise statement, status evidence, special-case map, proof barriers, and ranked tractable subproblems."
+    },
+    {
+      "id": "mathematics-hypothesis",
+      "title": "Mathematics — formulate and attack a conjecture",
+      "mode": "hypothesis",
+      "domains": ["mathematics"],
+      "playbooks": ["mathematics"],
+      "task": "Generate mathematical conjectures or proof routes for {{TOPIC}} after fixing all quantifiers and assumptions. Seek counterexamples before attempting a general proof.",
+      "checks": ["Test degenerate, small, extremal, and pathological cases", "State exact lemmas and dependencies for each proposed proof route", "Do not treat finite computation as proof of a universal claim"],
+      "deliverable": "Ranked conjectures or proof routes, checked cases, counterexample search bounds, missing lemmas, and kill conditions."
+    },
+    {
+      "id": "mathematics-verification",
+      "title": "Mathematics — audit a proof or counterexample claim",
+      "mode": "verification",
+      "domains": ["mathematics"],
+      "playbooks": ["mathematics"],
+      "task": "Verify the proof, counterexample, or computational certificate supplied for {{TOPIC}} without assuming that formalization or computation is available.",
+      "checks": ["Check every quantifier, edge case, lemma hypothesis, and logical dependency", "Record the exact searched range and what remains unexamined", "Label formal checker output separately from human proof review"],
+      "deliverable": "A line-by-line dependency audit, identified gaps or validated counterexample, and a bounded correctness conclusion."
+    },
+    {
+      "id": "bio-med-discovery",
+      "title": "Biology/medicine — discover a mechanistic research gap",
+      "mode": "discovery",
+      "domains": ["bio-med"],
+      "playbooks": ["question-discovery", "bio-med"],
+      "task": "Find non-personalized mechanistic research questions in {{TOPIC}} where association, mechanism, biomarker validity, and clinical utility may have been conflated.",
+      "checks": ["Verify current evidence and distinguish in vitro, animal, observational, and clinical findings", "Map confounding, causal identification, assay limitations, and reproducibility barriers", "Exclude personal prescriptions and actionable pathogen enhancement"],
+      "deliverable": "A ranked mechanistic question portfolio with evidence levels, obstructions, safe study designs, and clinical-distance labels."
+    },
+    {
+      "id": "bio-med-hypothesis",
+      "title": "Biology/medicine — propose a controlled mechanism study",
+      "mode": "hypothesis",
+      "domains": ["bio-med"],
+      "playbooks": ["bio-med"],
+      "task": "Develop mechanistic hypotheses for {{TOPIC}} that distinguish causal pathways from correlation and propose safe, ethically bounded validation.",
+      "checks": ["Specify controls, confounders, orthogonal assays, and alternative mechanisms", "Predeclare outcomes that would reject causal relevance", "Separate mechanistic evidence from clinical utility"],
+      "deliverable": "Ranked mechanisms, controlled study designs, safety boundaries, and explicit kill criteria."
+    },
+    {
+      "id": "bio-med-verification",
+      "title": "Biology/medicine — audit causal and evidentiary support",
+      "mode": "verification",
+      "domains": ["bio-med"],
+      "playbooks": ["bio-med"],
+      "task": "Audit the supplied biological or medical claim for {{TOPIC}} using only retrieved or user-provided evidence; do not invent experiments or outcomes.",
+      "checks": ["Trace each claim to its precise source and evidence type", "Check replication, controls, confounding, effect uncertainty, and contradictory findings", "Mark unavailable assays or data as BLOCKED rather than EXECUTED"],
+      "deliverable": "A claim-to-evidence matrix, causal gaps, contradictory evidence, and a bounded mechanistic conclusion."
+    },
+    {
+      "id": "physics-discovery",
+      "title": "Physics — map an anomaly or missing mechanism",
+      "mode": "discovery",
+      "domains": ["physics"],
+      "playbooks": ["question-discovery", "physics"],
+      "task": "Investigate open physical questions or anomalies in {{TOPIC}} and separate mathematical consistency, empirical adequacy, measurement limitations, and interpretation disputes.",
+      "checks": ["Verify the anomaly or open-status claim and look for conventional explanations", "Map dimensions, scales, regimes, symmetries, conservation laws, and instrument floors", "Identify which observations would discriminate among explanations"],
+      "deliverable": "An anomaly/status map, physical constraints, competing explanations, and ranked discriminating tests."
+    },
+    {
+      "id": "physics-hypothesis",
+      "title": "Physics — generate constrained candidate mechanisms",
+      "mode": "hypothesis",
+      "domains": ["physics"],
+      "playbooks": ["physics"],
+      "task": "Generate candidate physical mechanisms or models for {{TOPIC}} only after imposing dimensional, symmetry, conservation, causality, stability, and limiting-case constraints.",
+      "checks": ["Recover established limits before proposing new regimes", "State observable predictions and parameter exclusions", "Search for equivalent models and prior constraints"],
+      "deliverable": "At most three ranked candidates with equations or precise structure, limiting-case checks, predictions, and kill tests."
+    },
+    {
+      "id": "physics-verification",
+      "title": "Physics — test consistency before confirmation claims",
+      "mode": "verification",
+      "domains": ["physics"],
+      "playbooks": ["physics"],
+      "task": "Adversarially check the proposed model or anomaly explanation for {{TOPIC}} using analytic limits, numerical experiments, retrieved data, or source audit as available.",
+      "checks": ["Record units, numerical precision, boundary conditions, and data provenance", "Separate numerical artifacts from physical predictions", "Do not call mathematical consistency experimental confirmation"],
+      "deliverable": "A consistency and evidence audit, executed or blocked test records, excluded regimes, and next decision."
+    },
+    {
+      "id": "systems-discovery",
+      "title": "Systems engineering — find the real scalability barrier",
+      "mode": "discovery",
+      "domains": ["systems-engineering"],
+      "playbooks": ["question-discovery", "systems-engineering"],
+      "task": "Frame an open systems research question in {{TOPIC}} by separating algorithmic limits, capacity ceilings, tail behavior, correctness, observability, and operational constraints.",
+      "checks": ["Verify whether existing engineering already solves the nominal problem", "Map workload, failure model, SLOs, consistency requirements, and cost envelope", "Identify a measurable obstruction rather than a vague call for optimization"],
+      "deliverable": "A ranked systems question portfolio with workload regimes, root obstructions, metrics, and minimal reproductions."
+    },
+    {
+      "id": "systems-hypothesis",
+      "title": "Systems engineering — propose a testable architecture mechanism",
+      "mode": "hypothesis",
+      "domains": ["systems-engineering"],
+      "playbooks": ["systems-engineering"],
+      "task": "Generate architectural or algorithmic hypotheses for {{TOPIC}} that state why a bottleneck changes, which trade-off moves, and under what workload the benefit disappears.",
+      "checks": ["Include realistic baselines and ablations", "Define correctness oracles, p50/p90/p99 behavior, saturation, and failure injection", "Search prior art across databases, distributed systems, networking, and adjacent communities"],
+      "deliverable": "Ranked designs with mechanisms, trade-off hypotheses, evaluation harnesses, and fastest kill tests."
+    },
+    {
+      "id": "systems-verification",
+      "title": "Systems engineering — reproduce and stress the claim",
+      "mode": "verification",
+      "domains": ["systems-engineering"],
+      "playbooks": ["systems-engineering"],
+      "task": "Verify the systems claim in {{TOPIC}} through reproduction, controlled load, ablation, fault injection, and correctness checks within the available environment.",
+      "checks": ["Record versions, hardware, workload generator, warm-up, repetitions, and raw latency distributions", "Check for coordinated omission, caching artifacts, and hidden retries", "Mark unrun benchmarks as DESIGNED and never fabricate throughput or latency"],
+      "deliverable": "A reproducible performance/correctness record, inflection points, negative results, and bounded deployment conclusions."
+    },
+    {
+      "id": "quranic-discovery",
+      "title": "Quranic studies — identify a source-grounded research question",
+      "mode": "discovery",
+      "domains": ["quranic-studies"],
+      "playbooks": ["question-discovery", "quranic-studies"],
+      "task": "Identify a precise unresolved or contested Quranic studies or Classical Arabic exegesis question in {{TOPIC}} using verified text and clearly bounded scholarly scope.",
+      "checks": ["Verify the Arabic text, verse locators, reading/transmission where relevant, and corpus editions", "Distinguish lexical, grammatical, contextual, transmission, historical, and theological questions", "Check classical and modern scholarship without inventing consensus"],
+      "deliverable": "A source-grounded question portfolio, verified corpus basis, scholarly positions, obstructions, and next textual audits."
+    },
+    {
+      "id": "quranic-hypothesis",
+      "title": "Quranic studies — formulate an exegetical hypothesis",
+      "mode": "hypothesis",
+      "domains": ["quranic-studies"],
+      "playbooks": ["quranic-studies"],
+      "task": "Develop an exegetical or linguistic hypothesis for {{TOPIC}} that follows from verified text and declared methodology rather than an imposed cross-domain analogy.",
+      "checks": ["Audit lexicon, grammar, immediate and wider context, readings where relevant, and classical sources", "Search counterexamples across the verified corpus", "Separate source quotation, scholarly interpretation, and the new inference"],
+      "deliverable": "Ranked interpretive hypotheses with exact locators, methodological basis, counterexamples, and textual kill tests."
+    },
+    {
+      "id": "quranic-verification",
+      "title": "Quranic studies — audit text, attribution, and interpretation",
+      "mode": "verification",
+      "domains": ["quranic-studies"],
+      "playbooks": ["quranic-studies"],
+      "task": "Verify the quotation, attribution, Hadith grading, manuscript or reading claim, or exegetical argument supplied for {{TOPIC}} against actually retrieved or verified local sources.",
+      "checks": ["Record corpus edition, verse or passage locator, transmitter/source chain information only when verified, and exact consulted text", "Check selective verse lists and contrary classical interpretations", "Tag unchecked quotations, gradings, and consensus claims UNVERIFIED"],
+      "deliverable": "A source-attribution audit, textual counterexample record, bounded interpretive conclusion, and unresolved checks."
+    }
+  ]
+}

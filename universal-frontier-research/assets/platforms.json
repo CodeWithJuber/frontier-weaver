@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "skill_name": "universal-frontier-research",
+  "version": "2.0.0",
+  "verified_on": "2026-12-01",
+  "targets": [
+    {
+      "id": "canonical",
+      "kind": "skill",
+      "title": "Canonical Agent Skill",
+      "path": "{skill_name}",
+      "support": "standard",
+      "clients": ["Agent Skills-compatible loaders"],
+      "docs": ["https://agentskills.io/specification"]
+    },
+    {
+      "id": "shared",
+      "kind": "skill",
+      "title": "Shared agents convention",
+      "path": ".agents/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Clients that scan .agents/skills"],
+      "docs": ["https://agentskills.io/client-implementation/adding-skills-support"]
+    },
+    {
+      "id": "claude",
+      "kind": "skill",
+      "title": "Claude Code project skill",
+      "path": ".claude/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Claude Code"],
+      "docs": ["https://code.claude.com/docs/en/skills"]
+    },
+    {
+      "id": "codex",
+      "kind": "skill",
+      "title": "Codex repository skill",
+      "path": ".agents/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["OpenAI Codex"],
+      "docs": ["https://developers.openai.com/codex/build-skills"]
+    },
+    {
+      "id": "gemini",
+      "kind": "skill",
+      "title": "Gemini CLI workspace skill",
+      "path": ".gemini/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Gemini CLI"],
+      "docs": ["https://geminicli.com/docs/cli/creating-skills/"]
+    },
+    {
+      "id": "cursor",
+      "kind": "skill",
+      "title": "Cursor project skill",
+      "path": ".cursor/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Cursor"],
+      "docs": ["https://cursor.com/docs/skills"]
+    },
+    {
+      "id": "copilot",
+      "kind": "skill",
+      "title": "GitHub Copilot and VS Code project skill",
+      "path": ".github/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["GitHub Copilot", "VS Code"],
+      "docs": ["https://docs.github.com/en/copilot/concepts/customizations/agent-skills", "https://code.visualstudio.com/docs/agent-customization/agent-skills"]
+    },
+    {
+      "id": "roo",
+      "kind": "skill",
+      "title": "Roo Code project skill",
+      "path": ".roo/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Roo Code"],
+      "docs": ["https://docs.roocode.com/features/skills"]
+    },
+    {
+      "id": "cline",
+      "kind": "skill",
+      "title": "Cline workspace skill",
+      "path": ".cline/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Cline"],
+      "docs": ["https://docs.cline.bot/customization/skills"]
+    },
+    {
+      "id": "devin",
+      "kind": "skill",
+      "title": "Devin and Cascade project skill",
+      "path": ".devin/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Devin", "Devin CLI", "Devin Desktop / Cascade"],
+      "docs": ["https://docs.devin.ai/product-guides/skills", "https://docs.devin.ai/cli/extensibility/skills/overview", "https://docs.windsurf.com/windsurf/cascade/skills"]
+    },
+    {
+      "id": "windsurf",
+      "kind": "skill",
+      "title": "Windsurf legacy-compatible skill",
+      "path": ".windsurf/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Windsurf legacy layouts", "Devin compatibility discovery"],
+      "docs": ["https://docs.windsurf.com/windsurf/cascade/skills"]
+    },
+    {
+      "id": "antigravity",
+      "kind": "skill",
+      "title": "Google Antigravity workspace skill",
+      "path": ".agents/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["Google Antigravity"],
+      "docs": ["https://antigravity.google/docs/skills/"]
+    },
+    {
+      "id": "agents-md",
+      "kind": "agents_md",
+      "title": "AGENTS.md router plus shared skill",
+      "path": ".agents/skills/{skill_name}",
+      "support": "documented",
+      "clients": ["AGENTS.md-aware repository agents"],
+      "docs": ["https://agents.md/"]
+    },
+    {
+      "id": "agent-plugin",
+      "kind": "agent_plugin",
+      "title": "Agent Plugins v1 package",
+      "path": "skills/{skill_name}",
+      "support": "standard",
+      "clients": ["Agent Plugins v1-conformant clients"],
+      "docs": ["https://agent-plugins.org/specification"]
+    },
+    {
+      "id": "openhands",
+      "kind": "openhands_plugin",
+      "title": "OpenHands Claude-compatible plugin",
+      "path": "skills/{skill_name}",
+      "support": "documented",
+      "clients": ["OpenHands"],
+      "docs": ["https://docs.openhands.dev/cookbook/plugin-with-script"]
+    },
+    {
+      "id": "standalone",
+      "kind": "standalone",
+      "title": "Self-contained prompts for chat and agent SDKs",
+      "path": "",
+      "support": "fallback",
+      "clients": ["Prompt-based chatbots", "Agent SDKs accepting instruction text"],
+      "docs": ["https://agentskills.io/client-implementation/adding-skills-support", "https://openai.github.io/openai-agents-python/context/", "https://google.github.io/adk-docs/tutorials/agent-team/"]
+    },
+    {
+      "id": "aider",
+      "kind": "aider",
+      "title": "Aider conventions file",
+      "path": "",
+      "support": "documented",
+      "clients": ["Aider"],
+      "docs": ["https://aider.chat/docs/usage/conventions.html"]
+    },
+    {
+      "id": "scenarios",
+      "kind": "scenarios",
+      "title": "Cross-domain scenario prompt library",
+      "path": "",
+      "support": "fallback",
+      "clients": ["All targets"],
+      "docs": ["https://agentskills.io/specification"]
+    }
+  ]
+}
