@@ -4,6 +4,7 @@ All notable changes are documented here. The project uses Semantic Versioning.
 
 ## [Unreleased]
 
+- Include the English scientific research master prompt, team role handoffs, task starter, worked example and source guide in the skill and full-text prompt adapters.
 - Add a focused route for checking one claim and a method for testing simplifications, coverage and termination.
 - Add an offline finite-state workflow comparison tool, strengthen the mathematics and ML verification scenarios, and capture decisive negative controls in new research workspaces.
 

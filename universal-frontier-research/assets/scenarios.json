@@ -47,7 +47,7 @@
       "title": "Convert a failed experiment or proof attempt into boundary knowledge",
       "mode": "verification",
       "domains": [],
-      "playbooks": ["critical-inquiry", "cross-domain"],
+      "playbooks": ["critical-inquiry", "scientific-research-agent-prompts", "cross-domain"],
       "task": "Analyze the failed or inconclusive result described in {{TOPIC}} and determine what it actually excludes, which assumptions survived, and whether a narrower result remains defensible.",
       "checks": ["Reproduce the failure before diagnosing it when tools permit", "Separate implementation error, underpowered tests, false premises, and genuine obstructions", "Compare the last working case and first failed case against a primary record, then change one resource or assumption and log both the result and any remaining ambiguity"],
       "deliverable": "A negative-result report, revised boundary map, and an explicit PERSIST, PIVOT, NARROW SCOPE, RE-SEARCH, or BLOCKED decision."
