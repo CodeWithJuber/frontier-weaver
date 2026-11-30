@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use Frontier Weaver in research or software, please cite this project.
+title: "Frontier Weaver: Universal Frontier Research"
+type: software
+authors:
+  - family-names: Shaikh
+    given-names: Juber Abdul Majid
+    url: https://github.com/CodeWithJuber
+repository-code: https://github.com/CodeWithJuber/frontier-weaver
+version: 2.0.0
+date-released: 2026-12-01
+license: MIT
+keywords:
+  - agent-skills
+  - open-research
+  - unsolved-problems
+  - hypothesis-generation
+  - verification
