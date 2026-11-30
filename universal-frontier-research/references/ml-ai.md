@@ -27,6 +27,12 @@ Challenge implicit inductive biases and fixed/trained module boundaries. Conside
 
 A toy success supports only a mechanistic lead. Before broader claims, test at least one natural dataset or realistic workload and compare against the strongest reproducible baseline available.
 
+## Learning from agent actions
+
+Use an explicit task outcome. A teacher’s next tool, a correctly bound argument, a successful state change and a reply that fulfills the request are different targets. Where logs permit, pair successful and failed runs with the same steps. Vary one argument and one response obligation independently to identify what the evaluator really rewards.
+
+Compare a simple lookup or text-and-state rule with the learned model on the same inputs. Split by underlying task or entity before counting repeated turns. Report answered, wrong, clarified and deferred tasks with their denominators. Record whether past states came from a teacher or the agent’s own actions. For savings claims, include verification, retries and fallback in the end-to-end comparison.
+
 ## Evidence requirements
 
 Retrieve original papers and official artifacts for central claims. Record model/version, dataset revision, code commit, hardware or budget, prompts where relevant, and evaluation date. Do not invent benchmark values or describe an unrun ablation as completed.

@@ -21,6 +21,7 @@ Version **2.0.0** · License **MIT** · Python **3.10+ standard library only**
 - **18 generated targets** covering native/shared skill folders, Agent Plugins v1, OpenHands, `AGENTS.md`, standalone prompts, Aider, and scenarios
 - **24 editable research scenario templates**
 - Six domain playbooks: ML/AI, mathematics, biology/medicine, physics, systems engineering, and Quranic studies/Classical Arabic exegesis
+- A focused route for one proof or counterexample, with a finite-state [workflow comparison tool](universal-frontier-research/scripts/compare_workflows.py)
 - A non-destructive persistent-workspace initializer
 - A deterministic builder with source checks, target selection, byte verification, SHA-256 manifests, and reproducible ZIP output
 - Standard-library integration tests, release packaging, CI, and a cited compatibility report

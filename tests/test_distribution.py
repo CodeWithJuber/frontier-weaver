@@ -94,6 +94,19 @@ class ReadOnlyBuildTests(unittest.TestCase):
         self.assertIn("never claim file creation or execution", standalone)
         self.assertIn("/read CONVENTIONS.md", (self.output / "aider" / "INSTALL.md").read_text())
 
+    def test_focused_check_reaches_prompt_and_workspace(self) -> None:
+        core = (self.output / "standalone" / "CORE_PROMPT.md").read_text()
+        self.assertIn("Focused claim check", core)
+        full = (self.output / "standalone" / "SYSTEM_PROMPT.md").read_text()
+        self.assertIn("compare_workflows.py", full)
+        math = (self.output / "scenarios" / "scenarios" / "mathematics-verification.md").read_text()
+        self.assertIn("correctness, coverage and termination", math)
+        with tempfile.TemporaryDirectory() as temp:
+            subprocess.run([sys.executable, str(WORKSPACE), "Decoder claim", "--root", temp], check=True, capture_output=True)
+            workspace = Path(temp) / "research_decoder-claim"
+            self.assertIn("what transfers back", (workspace / "01_boundary_map.md").read_text())
+            self.assertIn("negative control", (workspace / "04_verification_log.md").read_text())
+
     def test_all_scenarios_and_domain_modes(self) -> None:
         items = self.scenarios["scenarios"]
         self.assertEqual(len(items), 24)
@@ -111,7 +124,7 @@ class ReadOnlyBuildTests(unittest.TestCase):
 
     def test_manifest_and_archive(self) -> None:
         manifest = json.loads((self.output / "build-manifest.json").read_text())
-        self.assertEqual(len(manifest["files"]), 280)
+        self.assertEqual(len(manifest["files"]), 295)
         for entry in manifest["files"]:
             payload = (self.output / entry["path"]).read_bytes()
             self.assertEqual(len(payload), entry["bytes"])
@@ -120,7 +133,11 @@ class ReadOnlyBuildTests(unittest.TestCase):
             self.assertIsNone(archive.testzip())
             names = archive.namelist()
             self.assertEqual(names, sorted(names))
-            self.assertEqual(len(names), 281)
+            self.assertEqual(len(names), 296)
+            script_dirs = {Path(name).parent for name in names if name.endswith("/init_workspace.py")}
+            checker_dirs = {Path(name).parent for name in names if name.endswith("/compare_workflows.py")}
+            self.assertEqual(checker_dirs, script_dirs)
+            self.assertEqual(len(checker_dirs), 15)
             self.assertTrue(all(info.date_time == (1980, 1, 1, 0, 0, 0) for info in archive.infolist()))
             self.assertFalse(any("__pycache__" in name or name.endswith(".pyc") for name in names))
             self.assertIn("build-manifest.json", names)

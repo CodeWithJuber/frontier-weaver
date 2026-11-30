@@ -89,7 +89,7 @@
       "domains": ["ml-ai"],
       "playbooks": ["ml-ai"],
       "task": "Adversarially verify the supplied ML/AI hypothesis for {{TOPIC}} using the smallest informative synthetic task or real-data comparison permitted by {{CONTEXT}}.",
-      "checks": ["Record exact code, environment, dataset version, parameters, seeds, and raw metrics when executed", "Distinguish exploratory runs from controlled comparisons", "Do not infer production superiority from a toy benchmark"],
+      "checks": ["Record exact code, environment, dataset version, parameters, seeds, and raw metrics when executed", "Compare against a simple baseline on independent tasks and distinguish exploratory runs from controlled comparisons", "For learned routines, score the final outcome and count clarification, deferral, retries and fallback before claiming production savings"],
       "deliverable": "An execution-honest ablation record, negative or inconclusive outcomes, claim bounds, and next decision."
     },
     {
@@ -119,7 +119,7 @@
       "domains": ["mathematics"],
       "playbooks": ["mathematics"],
       "task": "Verify the proof, counterexample, or computational certificate supplied for {{TOPIC}} without assuming that formalization or computation is available.",
-      "checks": ["Check every quantifier, edge case, lemma hypothesis, and logical dependency", "Record the exact searched range and what remains unexamined", "Label formal checker output separately from human proof review"],
+      "checks": ["Check every quantifier, edge case, lemma hypothesis, and logical dependency", "Record the exact searched range, the boundary case that could break it, and what transfers to the original claim", "For a guaranteed solver, distinguish correctness, coverage and termination; challenge one assumption and separate formal checking from written proof"],
       "deliverable": "A line-by-line dependency audit, identified gaps or validated counterexample, and a bounded correctness conclusion."
     },
     {

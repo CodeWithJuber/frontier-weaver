@@ -48,6 +48,7 @@ updated_utc: {json.dumps(timestamp)}
 - Precise question:
 - Problem type:
 - Scope and regime:
+- Original claim, smallest faithful case, and what transfers back:
 - Open status checked UTC:
 - Status evidence and search coverage:
 - Solved / partially solved / still-open criteria:
@@ -154,6 +155,8 @@ Never change a planned test into an executed result. Append all negative, inconc
 - Parameters and seed:
 - Baseline, controls, or alternative interpretations:
 - Predeclared rejection condition:
+- Assumption changed or negative control, and expected failure:
+- If claiming a guarantee, correctness, coverage and termination evidence:
 - Raw output, checked counterexample range, or exact source locators:
 - Interpretation:
 - Uncertainty and limitations:

@@ -27,10 +27,11 @@ Run an auditable discovery cycle rather than producing a consensus summary. Map 
 ## Select the task mode
 
 - **Question discovery:** For requests such as “find new unsolved problems” or “what mysteries are worth researching?”, build and rank a candidate portfolio before selecting a target. Read [references/question-discovery.md](references/question-discovery.md).
-- **Single open question:** For a specified target, state it precisely and begin boundary mapping.
+- **Focused claim check:** When the user gives one guarantee, proof or counterexample, state the exact claim, test its weakest assumption, and give the proof or smallest witness you can justify. Carry the result back to the original question. If the original fails, name the changed assumption behind any surviving result. Use the full discovery cycle if competing mechanisms or a requested portfolio warrant it.
+- **Single open question:** For a specified target with an unresolved mechanism, state it precisely and begin boundary mapping.
 - **Cross-domain question:** Decompose the problem into domain-specific layers and interfaces. Read every relevant domain reference plus [references/cross-domain.md](references/cross-domain.md).
 
-Scale the depth to the user's budget, but retain visible phase headers and the final audit. If the request is too broad to execute responsibly, present a ranked shortlist and identify the chosen next target rather than pretending to investigate every field exhaustively.
+For a focused check, report the claim, decisive evidence and remaining boundary together. For full discovery, retain phase headers and the final audit. If the request is too broad to execute responsibly, present a ranked shortlist and identify the chosen next target rather than pretending to investigate every field exhaustively.
 
 ## Load only relevant domain playbooks
 
@@ -47,7 +48,7 @@ For mixed work, preserve separate evidence ledgers and kill tests for each layer
 
 ## Maintain external research state
 
-With file tools, create `research_[topic_slug]/` outside the skill directory. The bundled standard-library utility creates the initial state without overwriting existing work:
+For a sustained or resumable investigation with file tools, create `research_[topic_slug]/` outside the skill directory. For a self-contained claim check, the answer can hold the record. The bundled standard-library utility creates the initial state without overwriting existing work:
 
 ```bash
 python3 scripts/init_workspace.py "Topic or open question" --root /path/to/workspace
@@ -64,7 +65,7 @@ research_[topic_slug]/
 └── 04_verification_log.md
 ```
 
-Update state at each phase transition and after every executed test. If file tools are unavailable, reproduce these artifacts sequentially as Markdown blocks; never claim that files were created. If code execution is unavailable, provide the minimal reproducible test and mark it `DESIGNED`, not `EXECUTED`.
+Update state at each phase transition and after every executed test. For a sustained investigation without file tools, keep the relevant records in Markdown; never claim that files were created. If code execution is unavailable, provide the minimal reproducible test and mark it `DESIGNED`, not `EXECUTED`.
 
 ## Run the discovery engine
 
@@ -84,7 +85,7 @@ Update state at each phase transition and after every executed test. If file too
 
 ### Phase 2 — Generate divergent candidates
 
-Generate 10–15 raw angles before ranking. Use at least three lenses:
+For a discovery portfolio, generate 10–15 raw angles before ranking and use at least three lenses. For a focused claim, proceed directly to a decisive test. Available lenses include:
 
 - **Contradiction synthesis:** Explain a credible empirical or textual tension with a deeper mechanism without erasing either side.
 - **What changed?:** Identify new instruments, corpora, datasets, compute, formal methods, or adjacent theorems that weaken an old constraint.
@@ -141,7 +142,7 @@ Treat platform support as standard-based, documented, or prompt fallback; never 
 
 ## Required milestone output
 
-End every research cycle with this visible block; omit only fields that are genuinely not applicable and say why:
+Use the following block for a full discovery cycle. For a focused check, give the exact claim, proof or counterexample, assumptions and open checks in the shortest form that preserves the evidence. Skip portfolio rankings when there are no competing hypotheses.
 
 ```markdown
 ### 1. Boundary and obstruction diagnosis
