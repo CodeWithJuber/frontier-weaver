@@ -1,0 +1,29 @@
+name: Feature or adapter proposal
+description: Propose a research workflow, scenario, platform adapter, or release improvement
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and research use case
+      description: What concrete task is difficult or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe inputs, outputs, falsification/verification requirements, and acceptance criteria.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary documentation or research evidence
+      description: Link official product documentation for new adapter paths. Do not claim runtime testing you did not perform.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and limitations
+      description: Include existing workarounds, fallback behavior, security concerns, and maintenance costs.
