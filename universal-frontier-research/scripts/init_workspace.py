@@ -61,9 +61,9 @@ updated_utc: {json.dumps(timestamp)}
 
 ## Existing approaches and failure mechanisms
 
-| Approach | Tested regime | Exact failure or limitation | Source |
-| --- | --- | --- | --- |
-|  |  |  |  |
+| Approach | Last supported case | First failure or missing test | Author’s explanation and source | Rival explanation | Smallest retry |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
 
 ## Hidden assumptions
 
@@ -154,6 +154,7 @@ Never change a planned test into an executed result. Append all negative, inconc
 - Code / environment / dataset / corpus versions:
 - Parameters and seed:
 - Baseline, controls, or alternative interpretations:
+- Rival predictions, including an outcome that would favor the earlier account:
 - Predeclared rejection condition:
 - Assumption changed or negative control, and expected failure:
 - If claiming a guarantee, correctness, coverage and termination evidence:

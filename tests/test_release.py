@@ -60,7 +60,7 @@ class ReleaseAssetTests(unittest.TestCase):
             self.assertIsNone(archive.testzip())
             names = archive.namelist()
             self.assertEqual(names, sorted(names))
-            self.assertEqual(len(names), 296)
+            self.assertEqual(len(names), 311)
             self.assertIn("canonical/universal-frontier-research/scripts/compare_workflows.py", names)
             self.assertTrue(all(info.date_time == (1980, 1, 1, 0, 0, 0) for info in archive.infolist()))
             self.assertIn("agent-plugin/plugin.json", names)

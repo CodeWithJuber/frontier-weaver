@@ -33,7 +33,7 @@ Run an auditable discovery cycle rather than producing a consensus summary. Map 
 
 For a focused check, report the claim, decisive evidence and remaining boundary together. For full discovery, retain phase headers and the final audit. If the request is too broad to execute responsibly, present a ranked shortlist and identify the chosen next target rather than pretending to investigate every field exhaustively.
 
-When the user requests an independent first attempt, record the smallest instance, a candidate rule and its failure condition before reading competing solutions. Do the prior-art check after that record, using the user's limits on external research. Attribute overlapping results and identify any remaining contribution. If priority cannot be checked, leave it open.
+When the user asks to start from first principles, challenge established work, revive a stalled approach, or reconsider a result from many perspectives, use [Critical inquiry](references/critical-inquiry.md). Freeze the smallest faithful problem, a candidate, a rival and their differing predictions before consulting competing solutions. Then check the strongest prior result, its valid regime and the reason the approach stalled. Use the same evidence threshold for both candidates. Attribute overlaps and keep priority open when the search is incomplete.
 
 ## Load only relevant domain playbooks
 
