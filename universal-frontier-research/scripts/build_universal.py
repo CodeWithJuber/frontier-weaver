@@ -394,6 +394,10 @@ def render_scenario(scenario: dict, scenario_registry: dict) -> str:
     domains = ", ".join(scenario["domains"]) if scenario["domains"] else "select from the evidence"
     checks = "\n".join(f"- {item}" for item in scenario["checks"])
     placeholders = ", ".join(f"`{{{{{name}}}}}`" for name in scenario_registry["placeholders"])
+    if scenario["mode"] == "verification":
+        ending = "For one claim, give the decisive evidence, its assumptions, and the remaining boundary. Rank alternatives only when they matter."
+    else:
+        ending = "End with the boundary diagnosis, ranked hypotheses where applicable, evidence audit, current decision, and one exact next action."
     return f"""# {scenario['title']}
 
 Replace these placeholders before use: {placeholders}. `TOPIC` states the object or question, `CONTEXT` supplies files, prior work, evidence, or constraints, and `BUDGET` states the time/search/test budget.
@@ -420,7 +424,7 @@ Run the appropriate status-check, boundary-map, hypothesis, and verification pha
 
 {scenario['deliverable']}
 
-End with the workflow's boundary diagnosis, ranked hypotheses where applicable, epistemic/source audit, current decision, and one exact next action.
+{ending}
 """
 
 
