@@ -24,6 +24,7 @@ Version **2.0.0** · License **MIT** · Python **3.10+ standard library only**
 - A focused route for one proof or counterexample, with a finite-state [workflow comparison tool](universal-frontier-research/scripts/compare_workflows.py)
 - A [scientific research prompt guide](universal-frontier-research/references/scientific-research-agent-prompts.md) with an eight-stage master prompt, six [specialist roles](universal-frontier-research/references/scientific-research-agent-prompts.md#specialist-prompts-for-a-research-team), a [task starter](universal-frontier-research/references/scientific-research-agent-prompts.md#starter-message-for-a-research-task), a worked language example and historical sources
 - A non-destructive persistent-workspace initializer
+- A [recursive research loop](universal-frontier-research/references/scientific-research-agent-prompts.md#make-a-blocker-the-active-research-question) for blockers in any field, with contextual tafsir, an independent test and a return to the original question. Its [method selection guide](universal-frontier-research/references/scientific-research-agent-prompts.md#choose-a-method-for-the-local-question) spans classical philosophy, experimental design and AI-assisted discovery.
 - A deterministic builder with source checks, target selection, byte verification, SHA-256 manifests, and reproducible ZIP output
 - Standard-library integration tests, release packaging, CI, and a cited compatibility report
 
