@@ -59,6 +59,14 @@ updated_utc: {json.dumps(timestamp)}
 | --- | --- | --- | --- |
 | B1 |  |  |  |
 
+## Active question and return path
+
+Use one row per question. In an older workspace, append this section to your boundary map when first needed. Keep unchanged parent criteria and reuse question IDs when evidence and assumptions repeat.
+
+| Question ID | Parent ID | Local question and scope | Original acceptance test | Evidence owed to parent | Status / condition to resume |
+| --- | --- | --- | --- | --- | --- |
+| Q1 | — |  |  |  |  |
+
 ## Existing approaches and failure mechanisms
 
 | Approach | Last supported case | First failure or missing test | Author’s explanation and source | Rival explanation | Smallest retry |
@@ -150,6 +158,9 @@ Never change a planned test into an executed result. Append all negative, inconc
 - Status [DESIGNED | EXECUTED | BLOCKED]:
 - Date UTC:
 - Research question and minimal test case:
+- Question ID, parent ID and suspended parent test:
+- Local Qur’anic passage and tafsir locators, substance, transfer limits, or missing source:
+- Rotated assumption, changed rival prediction and independent check:
 - Exact procedure, derivation, command, or source query:
 - Code / environment / dataset / corpus versions:
 - Parameters and seed:
@@ -162,6 +173,7 @@ Never change a planned test into an executed result. Append all negative, inconc
 - Interpretation:
 - Uncertainty and limitations:
 - Partial progress:
+- Evidence returned, result of rerunning the parent test and remaining root obligations:
 - Next decision [PERSIST | PIVOT | NARROW SCOPE | RE-SEARCH | BLOCKED]:
 """,
     }

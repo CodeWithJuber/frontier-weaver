@@ -49,7 +49,7 @@
       "domains": [],
       "playbooks": ["critical-inquiry", "scientific-research-agent-prompts", "cross-domain"],
       "task": "Analyze the failed or inconclusive result described in {{TOPIC}} and determine what it actually excludes, which assumptions survived, and whether a narrower result remains defensible.",
-      "checks": ["Reproduce the failure before diagnosing it when tools permit", "Separate implementation error, underpowered tests, false premises, and genuine obstructions", "Compare the last working case and first failed case against a primary record, then change one resource or assumption and log both the result and any remaining ambiguity"],
+      "checks": ["Reproduce the failure before diagnosing it when tools permit", "Separate implementation error, underpowered tests, false premises, and genuine obstructions", "Compare the last working case and first failed case against a primary record, then change one resource or assumption and log both the result and any remaining ambiguity", "Make an unresolved dependency the active question, seek tafsir on its substance, and return the checked result to the parent test"],
       "deliverable": "A negative-result report, revised boundary map, and an explicit PERSIST, PIVOT, NARROW SCOPE, RE-SEARCH, or BLOCKED decision."
     },
     {
@@ -59,7 +59,7 @@
       "domains": [],
       "playbooks": ["cross-domain"],
       "task": "Resume the research cycle for {{TOPIC}} from the state and evidence supplied in {{CONTEXT}}. Reconcile the state file, evidence ledger, ranked hypotheses, and verification log before choosing the next action.",
-      "checks": ["Detect contradictions, stale open-status claims, missing provenance, and tests mislabeled as executed", "Preserve prior negative results and unresolved dependencies", "Run only the next justified check within {{BUDGET}}"],
+      "checks": ["Detect contradictions, stale open-status claims, missing provenance, and tests mislabeled as executed", "Preserve prior negative results, active question IDs, parent tests and unresolved dependencies", "Run only the next justified check within {{BUDGET}}"],
       "deliverable": "A state audit, corrected current phase, updated decision, and one exact next query, derivation, test, or textual audit."
     },
     {

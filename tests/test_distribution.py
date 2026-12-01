@@ -134,6 +134,24 @@ class ReadOnlyBuildTests(unittest.TestCase):
         recovery = self.output / "scenarios/scenarios/negative-result-recovery.md"
         self.assertIn(relative.as_posix(), recovery.read_text())
 
+    def test_blocker_inquiry_reaches_master_prompt_recovery_and_workspace(self) -> None:
+        prompt = (SOURCE / "references/scientific-research-agent-prompts.md").read_text()
+        master = prompt.split("\n[SYSTEM PROMPT START]\n", 1)[1].split("\n[SYSTEM PROMPT END]\n", 1)[0]
+        # The pasted master must include both playbooks, even without file tools.
+        core = (self.output / "standalone/CORE_PROMPT.md").read_text()
+        for heading in ("Make a blocker the active research question", "Choose a method for the local question"):
+            self.assertIn(f"#### {heading}", master)
+            self.assertIn("#" + heading.lower().replace(" ", "-"), core)
+        recovery = (self.output / "scenarios/scenarios/negative-result-recovery.md").read_text()
+        self.assertIn("parent test", recovery)
+        with tempfile.TemporaryDirectory() as temp:
+            subprocess.run([sys.executable, str(WORKSPACE), "Test", "--root", temp], check=True, capture_output=True)
+            workspace = Path(temp) / "research_test"
+            self.assertIn("Parent ID", (workspace / "01_boundary_map.md").read_text())
+            log = (workspace / "04_verification_log.md").read_text()
+            self.assertIn("tafsir locators", log)
+            self.assertIn("result of rerunning the parent test", log)
+
     def test_all_scenarios_and_domain_modes(self) -> None:
         items = self.scenarios["scenarios"]
         self.assertEqual(len(items), 24)

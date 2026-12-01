@@ -4,6 +4,8 @@ All notable changes are documented here. The project uses Semantic Versioning.
 
 ## [Unreleased]
 
+- Investigate nested blockers as local research questions, consult contextual tafsir, select a historical or modern method, and test the returned result against the original acceptance criteria. Carry the return path in the workspace and recovery scenarios.
+
 - Extend the scientific research prompt with a procedure for locating an end-to-end failure and testing one proposed change against fresh evidence.
 
 - Include the English scientific research master prompt, team role handoffs, task starter, worked example and source guide in the skill and full-text prompt adapters.
