@@ -124,6 +124,10 @@ Choose the strongest established explanation or method. Include a simple baselin
 
 Before looking at the result, specify the inputs, expected outcomes, metric, sources of uncertainty, and decision rule. State which outcome would weaken your hypothesis, which would support it, and which would leave the question open. If you discovered a pattern in existing data, test the resulting prediction on a fresh observation or untouched data. If you change the rule after seeing the outcome, document the change and test the revised claim separately.
 
+For a representation or mechanism tested on a labeled collection, distinguish its observable target from the broader claim. Look for a pair where the recorded labels differ but the underlying outcome agrees, and a pair with a verified change of outcome. When identical permitted inputs have conflicting labels, count the unavoidable errors for any deterministic single-answer rule by taking each input group’s size minus its largest label count and summing across groups. Use held-out prediction to assess transfer.
+
+Hold out complete families at the level named in the claim, such as sources or templates, and record remaining duplicates. Compare an added signal against both its absence and a placebo that preserves its missing positions and relevant group frequencies. Record which individual cases it fixes and which it breaks, including unseen families. Scores obtained with an expert-supplied intermediate describe performance conditional on that information. To evaluate the system in use, supply the intermediate through its intended input path and repeat the comparison.
+
 | Type of claim | How to check it |
 |---|---|
 | Mathematics | State definitions, the domain, and whether the claim applies to every case or only some cases. One valid counterexample defeats a universal claim. Show every essential step in a proof. Finite checks establish a result for the cases they cover. A broader claim requires an argument that covers the broader domain. |
