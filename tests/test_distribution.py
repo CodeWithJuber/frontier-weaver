@@ -125,6 +125,10 @@ class ReadOnlyBuildTests(unittest.TestCase):
         self.assertEqual(len(copies), 15)
         for path in copies:
             self.assertEqual(path.read_bytes(), guide, path)
+        section = "when-a-research-rule-keeps-failing"
+        fragment = f"{relative.as_posix()}#{section}"
+        self.assertIn(fragment, (self.output / "standalone/CORE_PROMPT.md").read_text())
+        self.assertIn(b"#### When a research rule keeps failing", guide)
         for target in ("standalone/SYSTEM_PROMPT.md", "aider/CONVENTIONS.md"):
             self.assertIn(guide.rstrip(), (self.output / target).read_bytes(), target)
         recovery = self.output / "scenarios/scenarios/negative-result-recovery.md"
